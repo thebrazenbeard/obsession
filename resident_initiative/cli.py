@@ -53,6 +53,8 @@ def main(argv=None):
         if not 0.1 <= args.poll_seconds <= 5 or not 1 <= args.max_seconds <= 86400:
             parser.error("poll must be .1..5 seconds and duration 1..86400 seconds")
         from .backend import backend_from_config
+import utils.transport
+import utils.session
         provider = backend_from_config(args.backend_config)
     runtime = Runtime(args.db, provider)
     try:
